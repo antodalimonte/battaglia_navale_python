@@ -34,6 +34,12 @@ def crea_griglia(simbolo):
     return griglia  
 
 # Disponi le navi
+def disponi_nave(riga, colonna):
+    if plancia_mare[riga][colonna] == SIMBOLO_NAVE:
+        return False
+    else:
+        plancia_mare[riga][colonna] = SIMBOLO_NAVE
+        return True 
 
 def stampa_griglia(griglia):
     for riga in griglia:
