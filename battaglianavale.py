@@ -34,8 +34,6 @@ def crea_griglia(simbolo):
     return griglia  
 
 # Disponi le navi
-def disponi_nave():
-    pass
 
 def stampa_griglia(griglia):
     for riga in griglia:
