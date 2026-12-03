@@ -33,13 +33,22 @@ def crea_griglia(simbolo):
         griglia.append(nuova_riga)
     return griglia  
 
+def coordinata_valida(riga, colonna):
+    if(riga > DIM_GRIGLIA or colonna > DIM_GRIGLIA or riga < 0 or colonna < 0):
+        return False
+
+def casella_occupata(riga, colonna):
+    if plancia_mare[riga][colonna] == SIMBOLO_NAVE:
+        return False
+
+    
 # Disponi le navi
 def disponi_nave(riga, colonna):
-    if plancia_mare[riga][colonna] == SIMBOLO_NAVE:
+    if not coordinata_valida(riga, colonna) or casella_occupata(riga, colonna):
         return False
     else:
         plancia_mare[riga][colonna] = SIMBOLO_NAVE
-        return True 
+        return True
 
 def stampa_griglia(griglia):
     for riga in griglia:
